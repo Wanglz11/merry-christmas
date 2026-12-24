@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas · 璀璨圣诞树</title>
+    <!-- Tailwind CSS is bundled locally via @tailwindcss/vite; MediaPipe scripts load on-demand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #0a0518;
+        font-family: 'Noto Serif SC', 'Playfair Display', serif;
+      }
+      canvas {
+        touch-action: none;
+      }
+      .font-display {
+        font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(198,140,255,0.35); border-radius: 2px; }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .shimmer { animation: shimmer 3s ease-in-out infinite; }
+      @keyframes snowfall-gradient {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 0% 200%; }
+      }
+      @keyframes fw-title-in {
+        0% { opacity: 0; transform: scale(.8); filter: blur(16px); }
+        58% { opacity: 1; transform: scale(1.05); filter: blur(0); }
+        78% { transform: scale(.985); }
+        100% { opacity: 1; transform: scale(1); filter: blur(0); }
+      }
+      @keyframes fw-glint {
+        0% { background-position: 100% 0; }
+        55%, 100% { background-position: 0% 0; }
+      }
+      @keyframes fw-glow {
+        0%, 100% { filter: drop-shadow(0 0 12px rgba(198,140,255,.45)) drop-shadow(0 2px 8px rgba(13,6,24,.9)); }
+        50% { filter: drop-shadow(0 0 30px rgba(226,196,255,.9)) drop-shadow(0 0 46px rgba(181,108,255,.55)); }
+      }
+      @keyframes fw-twinkle {
+        0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.2) rotate(100deg); }
+      }
+      .fw-title-wrap {
+        position: relative;
+        display: inline-block;
+        animation: fw-title-in 1.15s cubic-bezier(.16,.84,.3,1) 1.05s both;
+      }
+      .fw-title {
+        color: transparent;
+        background-image: linear-gradient(105deg, #ebe0ff 0%, #ffffff 16%, #c69bff 34%, #ffffff 50%, #a86bff 66%, #ffffff 82%, #ebe0ff 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: fw-glint 4.2s linear 1.8s infinite, fw-glow 3.2s ease-in-out 1.8s infinite;
+      }
+      .fw-spark {
+        position: absolute;
+        color: #f3e6ff;
+        font-size: 20px;
+        font-style: normal;
+        line-height: 1;
+        text-shadow: 0 0 10px #c78fff, 0 0 24px #a86bff;
+        pointer-events: none;
+        opacity: 0;
+        animation: fw-twinkle 2.6s ease-in-out 1.6s infinite;
+      }
+      .fw-spark-sm { font-size: 12px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CZPyPNXc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeE7YxDE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
